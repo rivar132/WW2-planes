@@ -5,7 +5,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -68,7 +67,7 @@ public class OrdnanceEntity extends Entity {
 			}
 		}
 		double horizontal = velocity.horizontalDistance();
-		setRot((float) Math.toDegrees(Mth.atan2(-velocity.x, velocity.z)), (float) Math.toDegrees(Mth.atan2(-velocity.y, horizontal)));
+		setRot((float) Math.toDegrees(Math.atan2(-velocity.x, velocity.z)), (float) Math.toDegrees(Math.atan2(-velocity.y, horizontal)));
 		setPos(end.x, end.y, end.z);
 		boolean timeFuze = airBurst && age > 40;
 		if (struck != null || fuzed || timeFuze || block.getType() != HitResult.Type.MISS) {

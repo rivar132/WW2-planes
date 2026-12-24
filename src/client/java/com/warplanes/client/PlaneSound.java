@@ -1,5 +1,6 @@
 package com.warplanes.client;
 
+import com.warplanes.Angles;
 import com.warplanes.PlaneEntity;
 import com.warplanes.WarPlanes;
 import net.minecraft.client.Minecraft;
@@ -44,18 +45,18 @@ public class PlaneSound extends AbstractTickableSoundInstance {
 			float p = 0.65f + t * 0.55f + plane.speed() * 0.06f;
 			// Doppler: aircraft coming toward you sound higher, going away lower.
 			double distance = mc.player.position().distanceTo(plane.position());
-			if (lastDistance >= 0 && mc.player.getVehicle() != plane) p *= (float) Mth.clamp(1 - (distance - lastDistance) / 17, 0.8, 1.25);
+			if (lastDistance >= 0 && mc.player.getVehicle() != plane) p *= (float) Math.clamp(1 - (distance - lastDistance) / 17, 0.8, 1.25);
 			lastDistance = distance;
-			pitch = Mth.clamp(Mth.lerp(0.2f, pitch, p), 0.5f, 2);
+			pitch = Math.clamp(Mth.lerp(0.2f, pitch, p), 0.5f, 2);
 		} else {
 			// Wind roar rises with speed, and with how hard the aircraft is turning.
-			float turning = Math.abs(Mth.wrapDegrees(plane.getYRot() - lastYaw)) + Math.abs(plane.getXRot() - lastPitch);
+			float turning = Math.abs(Angles.wrap(plane.getYRot() - lastYaw)) + Math.abs(plane.getXRot() - lastPitch);
 			lastYaw = plane.getYRot();
 			lastPitch = plane.getXRot();
 			strain = Mth.lerp(0.15f, strain, Math.min(1, turning / 3));
 			float speed = plane.onGround() ? 0 : plane.speed();
-			volume = Mth.clamp(speed * 0.25f + strain * speed * 1.2f, 0.001f, 2);
-			pitch = Mth.clamp(0.8f + speed * 0.15f + strain * 0.6f, 0.5f, 2);
+			volume = Math.clamp(speed * 0.25f + strain * speed * 1.2f, 0.001f, 2);
+			pitch = Math.clamp(0.8f + speed * 0.15f + strain * 0.6f, 0.5f, 2);
 		}
 	}
 }

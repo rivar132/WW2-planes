@@ -11,7 +11,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -138,7 +137,7 @@ public class PlaneEntity extends Entity {
 		int seat = getPassengers().indexOf(player);
 		if (seat == 0) {
 			aimYaw = in.aimYaw();
-			aimPitch = Mth.clamp(in.aimPitch(), -70, 70);
+			aimPitch = Math.clamp(in.aimPitch(), -70, 70);
 			flags = in.flags();
 			inputAge = 0;
 			if ((flags & ControlPayload.GEAR) != 0 && !(onGround() && gearDown())) {
@@ -173,8 +172,8 @@ public class PlaneEntity extends Entity {
 		super.tick();
 		if (level().isClientSide()) {
 			gearAnimOld = gearAnim; flapAnimOld = flapAnim; propOld = prop; rollOld = roll();
-			gearAnim = Mth.approach(gearAnim, gearDown() ? 1 : 0, 0.025f);
-			flapAnim = Mth.approach(flapAnim, flapsDown() ? 1 : 0, 0.04f);
+			gearAnim = Angles.approach(gearAnim, gearDown() ? 1 : 0, 0.025f);
+			flapAnim = Angles.approach(flapAnim, flapsDown() ? 1 : 0, 0.04f);
 			prop += throttle() > 0 || speed() > 0.3f ? 40 + throttle() * 35 : 0;
 			return;
 		}
@@ -211,7 +210,7 @@ public class PlaneEntity extends Entity {
 		} else {
 			throttle = 0;
 		}
-		throttle = Mth.clamp(throttle, 0, 1);
+		throttle = Math.clamp(throttle, 0, 1);
 		if (fuel <= 0) throttle = 0;
 		fuel = Math.max(0, fuel - throttle);
 
@@ -220,25 +219,25 @@ public class PlaneEntity extends Entity {
 		double stall = spec.maxSpeed() * 0.27 * (flapsDown() ? 0.75 : 1) * (1 + 0.05 * armor());
 		double accel = (spec.bomber() ? 0.006 : 0.011) * (1 - 0.1 * armor());
 		double target = max * throttle;
-		speed += (float) Mth.clamp((target - speed) * 0.05, -accel, accel);
+		speed += (float) Math.clamp((target - speed) * 0.05, -accel, accel);
 		if (!grounded) speed += (float) (Math.sin(Math.toRadians(pitch)) * 0.014);
 		if (grounded && ((flags & ControlPayload.BRAKE) != 0 || !piloted)) speed *= 0.93f;
-		speed = (float) Mth.clamp(speed, 0, spec.maxSpeed() * 1.2);
+		speed = (float) Math.clamp(speed, 0, spec.maxSpeed() * 1.2);
 
 		float turn = spec.turnRate * (1 - 0.08f * armor()) * (flapsDown() ? 1.15f : 1);
 		float yawStep = 0;
 		if (piloted) {
-			float authority = (float) Mth.clamp(speed / (stall * 1.4), 0, 1);
+			float authority = (float) Math.clamp(speed / (stall * 1.4), 0, 1);
 			float limit = turn * (grounded ? Math.min(1, speed * 4) : authority);
-			yawStep = Mth.clamp(Mth.wrapDegrees(aimYaw - yaw), -limit, limit);
+			yawStep = Math.clamp(Angles.wrap(aimYaw - yaw), -limit, limit);
 			if ((flags & ControlPayload.RUDDER_LEFT) != 0) yawStep -= grounded ? Math.min(2, speed * 10) : turn * 0.4f;
 			if ((flags & ControlPayload.RUDDER_RIGHT) != 0) yawStep += grounded ? Math.min(2, speed * 10) : turn * 0.4f;
 			yaw += yawStep;
 			float wanted = grounded ? (speed > stall ? Math.min(0, aimPitch) : 0) : aimPitch;
-			pitch += Mth.clamp(wanted - pitch, -turn * authority, turn * authority);
+			pitch += Math.clamp(wanted - pitch, -turn * authority, turn * authority);
 		}
-		float bank = grounded ? 0 : Mth.clamp(yawStep / Math.max(0.1f, turn) * 55, -60, 60);
-		roll = Mth.approach(roll, bank, 3);
+		float bank = grounded ? 0 : Math.clamp(yawStep / Math.max(0.1f, turn) * 55, -60, 60);
+		roll = Angles.approach(roll, bank, 3);
 
 		Vec3 velocity = Vec3.directionFromRotation(pitch, yaw).scale(speed);
 		if (!grounded && speed < stall) {
@@ -246,7 +245,7 @@ public class PlaneEntity extends Entity {
 			// Sink builds up gradually, so a parked or slow aircraft is not slammed into the ground.
 			double sink = Math.max(getDeltaMovement().y - 0.04 * deficit, -0.9 * deficit);
 			velocity = new Vec3(velocity.x, Math.min(velocity.y, sink), velocity.z);
-			pitch = Mth.approach(pitch, 40, (float) deficit * 2);
+			pitch = Angles.approach(pitch, 40, (float) deficit * 2);
 		}
 		if (grounded && velocity.y <= 0.01) velocity = new Vec3(velocity.x, -0.08, velocity.z);
 

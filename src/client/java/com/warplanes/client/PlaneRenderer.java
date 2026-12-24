@@ -233,7 +233,7 @@ public class PlaneRenderer extends EntityRenderer<PlaneEntity, PlaneRenderState>
 			m.box(c.x, c.y - 0.25, c.z - 0.1, 0.45, 0.25, 0.4, Mesh.INTERIOR);
 		}
 		m.box(c.x, c.y + r + 0.15, c.z, 0.2, 0.4, 0.2, Mesh.METAL);
-		double yaw = Math.toRadians(s.turretYaw), pitch = Math.toRadians(Mth.clamp(s.turretPitch, 0, 90));
+		double yaw = Math.toRadians(s.turretYaw), pitch = Math.toRadians(Math.clamp(s.turretPitch, 0, 90));
 		Vec3 dir = v(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
 		Vec3 right = v(Math.cos(yaw), 0, Math.sin(yaw)).scale(0.38);
 		for (int side = -1; side <= 1; side += 2) barrel(m, c.add(right.scale(side)).add(0, -0.15, 0), dir, 1.25);

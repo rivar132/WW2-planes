@@ -8,7 +8,6 @@ import com.warplanes.WarPlanes;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /** The 3D cockpit: instrument panel, live needles, control stick, throttle and gunsight. */
@@ -70,12 +69,12 @@ final class Cockpit {
 			needle(m, centre(eye, 1), (alt % 1000) / 1000 * 360, 0.06);
 			needle(m, centre(eye, 1), (alt % 10000) / 10000 * 360, 0.035);
 			// Attitude indicator: the horizon tilts with bank and moves with pitch.
-			Vec3 h = centre(eye, 2).add(0, Mth.clamp(s.pitch, -30, 30) / 30 * 0.045, -0.003);
+			Vec3 h = centre(eye, 2).add(0, Math.clamp(s.pitch, -30, 30) / 30 * 0.045, -0.003);
 			double roll = Math.toRadians(s.roll);
 			Vec3 along = v(Math.cos(roll) * 0.055, Math.sin(roll) * 0.055, 0), thick = v(-Math.sin(roll) * 0.004, Math.cos(roll) * 0.004, 0);
 			m.quad(h.add(along).add(thick), h.subtract(along).add(thick), h.subtract(along).subtract(thick), h.add(along).subtract(thick), Mesh.TIP, null);
-			needle(m, centre(eye, 3), Mth.positiveModulo(s.yaw + 180, 360), 0.055);
-			needle(m, centre(eye, 4), Mth.clamp(s.climb / 20, -1, 1) * 150 - 90, 0.055);
+			needle(m, centre(eye, 3), Math.floorMod(Math.round(s.yaw + 180), 360), 0.055);
+			needle(m, centre(eye, 4), Math.clamp(s.climb / 20, -1, 1) * 150 - 90, 0.055);
 			needle(m, centre(eye, 5), (s.throttle > 0 ? 0.25 + s.throttle * 0.75 : 0) * 300, 0.055);
 			needle(m, centre(eye, 6), s.fuel * 240 - 120, 0.055);
 		});
