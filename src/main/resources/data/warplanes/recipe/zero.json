@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:bamboo",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_ingot",
+    "D": "minecraft:green_dye"
+  },
+  "result": {
+    "id": "warplanes:zero",
+    "count": 1
+  }
+}

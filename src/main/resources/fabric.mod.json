@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "warplanes",
+  "version": "${version}",
+  "name": "WWII Warplanes",
+  "description": "Flyable German, Japanese, British and American aircraft of the Second World War.",
+  "license": "MIT",
+  "icon": "assets/warplanes/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.warplanes.WarPlanes"],
+    "client": ["com.warplanes.client.WarPlanesClient"]
+  },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}

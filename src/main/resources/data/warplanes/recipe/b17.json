@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:glass",
+    "I": "minecraft:iron_block",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_block",
+    "D": "minecraft:blue_dye"
+  },
+  "result": {
+    "id": "warplanes:b17",
+    "count": 1
+  }
+}

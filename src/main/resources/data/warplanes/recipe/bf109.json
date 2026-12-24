@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:flint",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_ingot",
+    "D": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "warplanes:bf109",
+    "count": 1
+  }
+}

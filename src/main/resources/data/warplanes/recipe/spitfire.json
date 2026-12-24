@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_ingot",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "warplanes:spitfire",
+    "count": 1
+  }
+}

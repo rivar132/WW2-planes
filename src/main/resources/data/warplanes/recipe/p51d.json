@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_ingot",
+    "D": "minecraft:blue_dye"
+  },
+  "result": {
+    "id": "warplanes:p51d",
+    "count": 1
+  }
+}

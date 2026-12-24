@@ -1,0 +1,128 @@
+{
+  "merlin": {
+    "subtitle": "subtitles.warplanes.merlin",
+    "sounds": [
+      {
+        "name": "warplanes:merlin",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "db605": {
+    "subtitle": "subtitles.warplanes.db605",
+    "sounds": [
+      {
+        "name": "warplanes:db605",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "sakae": {
+    "subtitle": "subtitles.warplanes.sakae",
+    "sounds": [
+      {
+        "name": "warplanes:sakae",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "cyclone": {
+    "subtitle": "subtitles.warplanes.cyclone",
+    "sounds": [
+      {
+        "name": "warplanes:cyclone",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "jumo": {
+    "subtitle": "subtitles.warplanes.jumo",
+    "sounds": [
+      {
+        "name": "warplanes:jumo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "kasei": {
+    "subtitle": "subtitles.warplanes.kasei",
+    "sounds": [
+      {
+        "name": "warplanes:kasei",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "airframe": {
+    "subtitle": "subtitles.warplanes.airframe",
+    "sounds": [
+      {
+        "name": "warplanes:airframe",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "mg": {
+    "subtitle": "subtitles.warplanes.mg",
+    "sounds": [
+      {
+        "name": "warplanes:mg",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "cannon": {
+    "subtitle": "subtitles.warplanes.cannon",
+    "sounds": [
+      {
+        "name": "warplanes:cannon",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "rocket": {
+    "subtitle": "subtitles.warplanes.rocket",
+    "sounds": [
+      {
+        "name": "warplanes:rocket",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "bomb": {
+    "subtitle": "subtitles.warplanes.bomb",
+    "sounds": [
+      {
+        "name": "warplanes:bomb",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "flaps": {
+    "subtitle": "subtitles.warplanes.flaps",
+    "sounds": [
+      {
+        "name": "warplanes:flaps",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "gear": {
+    "subtitle": "subtitles.warplanes.gear",
+    "sounds": [
+      {
+        "name": "warplanes:gear",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "hit": {
+    "subtitle": "subtitles.warplanes.hit",
+    "sounds": [
+      {
+        "name": "warplanes:hit",
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

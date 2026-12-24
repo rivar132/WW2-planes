@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "IPI",
+    "XDX"
+  ],
+  "key": {
+    "E": "minecraft:bamboo",
+    "I": "minecraft:iron_block",
+    "P": "minecraft:piston",
+    "X": "minecraft:iron_block",
+    "D": "minecraft:green_dye"
+  },
+  "result": {
+    "id": "warplanes:g4m",
+    "count": 1
+  }
+}
