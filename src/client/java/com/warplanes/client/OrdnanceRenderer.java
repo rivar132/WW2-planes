@@ -27,8 +27,8 @@ public class OrdnanceRenderer extends EntityRenderer<OrdnanceEntity, OrdnanceRen
 	@Override
 	public void submit(OrdnanceRenderState s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
 		pose.pushPose();
-		pose.mulPose(Axis.YP.rotationDegrees(-s.yaw));
-		pose.mulPose(Axis.XP.rotationDegrees(s.pitch));
+		pose.rotateDegrees(Axis.YP, -s.yaw);
+		pose.rotateDegrees(Axis.XP, s.pitch);
 		int light = s.lightCoords;
 		nodes.submitCustomGeometry(pose, RenderTypes.entityCutout(WarPlanes.id("textures/entity/p51d.png")), (at, buffer) -> {
 			Mesh m = new Mesh(buffer, at, light);

@@ -62,10 +62,10 @@ public class PlaneRenderer extends EntityRenderer<PlaneEntity, PlaneRenderState>
 	public void submit(PlaneRenderState s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
 		Identifier skin = WarPlanes.id("textures/entity/" + s.spec.id + ".png");
 		pose.pushPose();
-		pose.mulPose(Axis.YP.rotationDegrees(-s.yaw));
-		pose.mulPose(Axis.XP.rotationDegrees(s.pitch));
+		pose.rotateDegrees(Axis.YP, -s.yaw);
+		pose.rotateDegrees(Axis.XP, s.pitch);
 		// In first person the horizon does not roll, so the airframe around the pilot stays level too.
-		if (!s.inside) pose.mulPose(Axis.ZP.rotationDegrees(s.roll));
+		if (!s.inside) pose.rotateDegrees(Axis.ZP, s.roll);
 		int light = s.lightCoords;
 		nodes.submitCustomGeometry(pose, RenderTypes.entityCutout(skin), (at, buffer) -> airframe(new Mesh(buffer, at, light), s));
 		if (s.pilot) Cockpit.submit(s, pose, nodes);
