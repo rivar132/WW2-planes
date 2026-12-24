@@ -2,6 +2,7 @@ package com.warplanes.client;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.warplanes.ControlPayload;
@@ -36,7 +37,13 @@ public class WarPlanesClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		for (EntityType<PlaneEntity> type : WarPlanes.PLANES.values()) renderer(type, PlaneRenderer::new);
+		for (EntityType<PlaneEntity> type : WarPlanes.PLANES.values()) {
+			// The lambda uses "type" so that each plane gets its own provider object; the registry rejects duplicates.
+			renderer(type, context -> {
+				Objects.requireNonNull(type);
+				return new PlaneRenderer(context);
+			});
+		}
 		EntityRendererProvider<OrdnanceEntity> ordnance = OrdnanceRenderer::new;
 		renderer(WarPlanes.ORDNANCE, ordnance);
 
